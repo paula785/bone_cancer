@@ -3,13 +3,12 @@ data/
 BTXRD_Xrays_To_Try/
 *.zip
 
-# Downloaded model weights
-models/**/*.pt
-models/**/*.pth
+# Colab notebooks (kept locally only)
+notebooks/
+
+# Unused legacy weight formats
 models/**/*.keras
 models/**/*.h5
-models/*.pt
-models/*.pth
 models/*.keras
 models/*.h5
 !models/.gitkeep
