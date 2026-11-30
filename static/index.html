@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoneScan PACS · Bone Cancer X-Ray AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="pacs-header">
+    <div class="header-left">
+      <div class="brand-mark" aria-hidden="true">BX</div>
+      <div>
+        <h1 class="brand-title">BoneScan PACS <span class="brand-sub">Bone Cancer X-Ray AI</span></h1>
+        <p class="disclaimer-line">Research Prototype · Not a Medical Device</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div id="modelStatusPill" class="status-pill status-waiting" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="modelStatusText">Checking models…</span>
+      </div>
+      <button id="reloadModelBtn" class="btn btn-secondary" type="button">Reload</button>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Left Rail -->
+    <aside class="panel control-panel" aria-label="X-Ray Input and Patient Info">
+      <section class="card">
+        <div class="card-header">
+          <h2>1. X-Ray Image</h2>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload bone X-ray image">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/bmp" hidden />
+          <div id="dropzoneEmpty" class="dropzone-content">
+            <div class="upload-icon" aria-hidden="true">🩻</div>
+            <p class="drop-title">Drop X-Ray</p>
+            <p class="drop-sub">PNG · JPG · BMP</p>
+          </div>
+          <div id="dropzonePreview" class="dropzone-preview hidden">
+            <img id="localPreviewImg" alt="Selected bone radiograph preview" />
+            <div class="preview-meta">
+              <span id="selectedFileName" class="file-name"></span>
+              <button id="clearFileBtn" type="button" class="link-btn">Change</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="inputErrorBanner" class="alert alert-danger hidden" role="alert"></div>
+        <div id="plausibilityBanner" class="alert alert-warning hidden" role="alert"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>2. Quick Samples</h2>
+          <span id="sampleCountTag" class="mono-tag">0</span>
+        </div>
+        <div id="samplesGrid" class="samples-grid-3"></div>
+        <p id="samplesEmptyHint" class="helper-text hidden">
+          No samples in <code>static/samples/</code>.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>3. Patient Info</h2>
+        </div>
+
+        <div class="context-two-col">
+          <div class="control-group">
+            <label for="ageInput" class="control-label">Age</label>
+            <input id="ageInput" type="number" min="1" max="120" value="35" class="select-input" />
+          </div>
+          <div class="control-group">
+            <label for="genderSelect" class="control-label">Gender</label>
+            <select id="genderSelect" class="select-input">
+              <option value="M" selected>M</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="context-two-col">
+          <div class="control-group">
+            <label for="boneSelect" class="control-label">Bone</label>
+            <select id="boneSelect" class="select-input">
+              <option value="femur" selected>Femur</option>
+              <option value="tibia">Tibia</option>
+              <option value="fibula">Fibula</option>
+              <option value="humerus">Humerus</option>
+              <option value="radius">Radius</option>
+              <option value="ulna">Ulna</option>
+              <option value="hip bone">Hip Bone</option>
+              <option value="hand">Hand</option>
+              <option value="foot">Foot</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="viewSelect" class="control-label">View</label>
+            <select id="viewSelect" class="select-input">
+              <option value="frontal" selected>Frontal</option>
+              <option value="lateral">Lateral</option>
+              <option value="oblique">Oblique</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="colormapSelect" class="control-label">Colormap</label>
+          <select id="colormapSelect" class="select-input">
+            <option value="turbo" selected>Turbo</option>
+            <option value="jet">Jet</option>
+            <option value="inferno">Inferno</option>
+          </select>
+        </div>
+
+        <button id="analyzeBtn" class="btn btn-primary btn-full" type="button" disabled>
+          <span id="analyzeBtnText">Analyze X-Ray</span>
+          <span id="analyzeSpinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </section>
+    </aside>
+
+    <!-- Center Stage: 3-Panel Viewport -->
+    <section class="panel viewport-panel" aria-label="Radiology Viewport">
+      <div class="card viewport-card">
+        <div class="card-header">
+          <h2>Viewport</h2>
+          <div id="viewportMetaTags" class="tag-row">
+            <span class="mono-tag">Idle</span>
+          </div>
+        </div>
+
+        <div class="viewport-grid">
+          <figure class="xray-frame">
+            <div class="frame-top">
+              <figcaption>1. Lesion Mask (YOLOv8)</figcaption>
+              <span id="yoloBadge" class="mini-tag">—</span>
+            </div>
+            <div class="img-box">
+              <img id="annotatedImg" class="hidden" alt="YOLOv8 lesion mask overlay" />
+              <div id="annotatedPlaceholder" class="img-placeholder">Upload X-ray or pick a sample</div>
+            </div>
+            <div id="bboxReadout" class="frame-foot mono-text">—</div>
+          </figure>
+
+          <figure class="xray-frame">
+            <div class="frame-top">
+              <figcaption>2. Enhanced X-Ray</figcaption>
+              <span id="prepBadge" class="mini-tag">LAB-CLAHE</span>
+            </div>
+            <div class="img-box">
+              <img id="preprocessedImg" class="hidden" alt="Enhanced bone radiograph" />
+              <div id="preprocessedPlaceholder" class="img-placeholder">Preprocessed scan</div>
+            </div>
+            <div id="prepDescFoot" class="frame-foot mono-text">—</div>
+          </figure>
+
+          <figure class="xray-frame xray-frame-wide">
+            <div class="frame-top">
+              <figcaption>3. Grad-CAM++ Heatmap</figcaption>
+              <div class="slider-wrap">
+                <label for="opacitySlider" class="mono-text">Opacity: <span id="opacityValue">45%</span></label>
+                <input id="opacitySlider" type="range" min="0" max="100" value="45" />
+              </div>
+            </div>
+            <div class="img-box gradcam-stack">
+              <img id="gradcamBaseImg" class="hidden base-layer" alt="Radiograph under Grad-CAM" />
+              <img id="gradcamHeatImg" class="hidden heat-layer" alt="Grad-CAM++ heatmap" />
+              <div id="gradcamPlaceholder" class="img-placeholder">Attention heatmap</div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Rail: Compact Result + Next Step -->
+    <aside class="panel results-panel" aria-label="Diagnosis Readout">
+      <section id="awaitingCheckpointCard" class="card alert-card hidden">
+        <h2>Models Missing</h2>
+        <p class="body-text">Run <code>python scripts/download_models.py</code> and click <strong>Reload</strong>.</p>
+      </section>
+
+      <section id="diagnosisCard" class="card">
+        <div class="card-header">
+          <h2>Result</h2>
+          <span id="diagnosisModelTag" class="mono-tag">—</span>
+        </div>
+
+        <div id="diagnosisEmpty" class="empty-state">Select a sample or upload an X-ray.</div>
+
+        <div id="diagnosisContent" class="hidden">
+          <div class="grade-hero">
+            <div id="classBadge" class="grade-badge">—</div>
+            <div class="grade-meta">
+              <div id="classTitle" class="grade-name">—</div>
+              <div class="score-line">Confidence: <strong id="confidencePct" class="mono-text">—</strong></div>
+              <div id="yoloDetailLine" class="rule-compare"></div>
+            </div>
+          </div>
+
+          <div class="ordinal-box">
+            <div class="ordinal-header">
+              <span>Malignancy Risk</span>
+              <strong id="malignancyRiskVal" class="mono-text">0.0%</strong>
+            </div>
+            <div class="ordinal-track" aria-hidden="true">
+              <div id="malignancyMarker" class="ordinal-fill"></div>
+            </div>
+          </div>
+
+          <div id="agreementBanner" class="alert alert-info" role="status"></div>
+
+          <div class="probs-section">
+            <h3>Class Probabilities</h3>
+            <div id="probsChart" class="probs-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommendationsCard" class="card">
+        <div class="card-header">
+          <h2>Next Step</h2>
+          <span id="urgencyBadge" class="mini-tag">—</span>
+        </div>
+
+        <div id="recEmpty" class="empty-state">Run an X-ray scan to view next steps.</div>
+
+        <div id="recContent" class="hidden">
+          <h3 id="recTitle" class="rec-title"></h3>
+          <ul id="recSummaryList" class="rec-summary-list"></ul>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

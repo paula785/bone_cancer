@@ -1,0 +1,72 @@
+{
+    "feature_names": [
+        "age_scaled",
+        "gender_M",
+        "gender_F",
+        "center_1",
+        "center_2",
+        "center_3",
+        "hand",
+        "ulna",
+        "radius",
+        "humerus",
+        "foot",
+        "tibia",
+        "fibula",
+        "femur",
+        "hip bone",
+        "ankle-joint",
+        "knee-joint",
+        "hip-joint",
+        "wrist-joint",
+        "elbow-joint",
+        "shoulder-joint",
+        "upper limb",
+        "lower limb",
+        "pelvis",
+        "frontal",
+        "lateral",
+        "oblique"
+    ],
+    "num_features": 27,
+    "gender_categories": [
+        "M",
+        "F"
+    ],
+    "center_categories": [
+        1,
+        2,
+        3
+    ],
+    "anatomical_columns": [
+        "hand",
+        "ulna",
+        "radius",
+        "humerus",
+        "foot",
+        "tibia",
+        "fibula",
+        "femur",
+        "hip bone",
+        "ankle-joint",
+        "knee-joint",
+        "hip-joint",
+        "wrist-joint",
+        "elbow-joint",
+        "shoulder-joint",
+        "upper limb",
+        "lower limb",
+        "pelvis",
+        "frontal",
+        "lateral",
+        "oblique"
+    ],
+    "age_scaler_mean": 35.313248502994014,
+    "age_scaler_scale": 20.960191908387905,
+    "class_names": [
+        "Normal",
+        "Benign",
+        "Malignant"
+    ],
+    "image_size": 384
+}

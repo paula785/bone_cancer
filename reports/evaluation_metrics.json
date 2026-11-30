@@ -1,0 +1,441 @@
+{
+  "benchmark_size": 60,
+  "per_class_count": 20,
+  "split_source": "Strictly held-out BTXRD test_ids.txt (0% training overlap)",
+  "results": {
+    "yolov8_seg": {
+      "accuracy": 0.8333,
+      "balanced_accuracy": 0.8333,
+      "macro_precision": 0.8612,
+      "macro_recall": 0.8333,
+      "macro_specificity": 0.9167,
+      "macro_f1": 0.8309,
+      "weighted_f1": 0.8309,
+      "macro_roc_auc": 0.9112,
+      "macro_pr_auc": 0.8182,
+      "cohen_kappa": 0.75,
+      "mcc": 0.7625,
+      "binary_tumor_acc": 0.9333,
+      "binary_tumor_f1": 0.9487,
+      "binary_sensitivity": 0.925,
+      "binary_specificity": 0.95,
+      "binary_ppv": 0.9737,
+      "binary_npv": 0.8636,
+      "binary_fpr": 0.05,
+      "binary_fnr": 0.075,
+      "binary_roc_auc": 0.9594,
+      "binary_pr_auc": 0.9743,
+      "malignant_recall": 0.65,
+      "malignant_precision": 1.0,
+      "malignant_specificity": 1.0,
+      "malignant_roc_auc": 0.9156,
+      "malignant_pr_auc": 0.8667,
+      "malignant_missed_as_normal_count": 1,
+      "malignant_missed_as_normal_rate": 0.05,
+      "mean_latency_ms": 325.2,
+      "median_latency_ms": 317.4,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8636,
+          "recall": 0.95,
+          "specificity": 0.925,
+          "npv": 0.9737,
+          "f1": 0.9048,
+          "roc_auc": 0.9594,
+          "pr_auc": 0.8621,
+          "support": 20
+        },
+        "Benign": {
+          "precision": 0.72,
+          "recall": 0.9,
+          "specificity": 0.825,
+          "npv": 0.9429,
+          "f1": 0.8,
+          "roc_auc": 0.8588,
+          "pr_auc": 0.7258,
+          "support": 20
+        },
+        "Malignant": {
+          "precision": 1.0,
+          "recall": 0.65,
+          "specificity": 1.0,
+          "npv": 0.8511,
+          "f1": 0.7879,
+          "roc_auc": 0.9156,
+          "pr_auc": 0.8667,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          19,
+          1,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ],
+        [
+          1,
+          6,
+          13
+        ]
+      ]
+    },
+    "dual_yolo_effnetb3": {
+      "accuracy": 0.7833,
+      "balanced_accuracy": 0.7833,
+      "macro_precision": 0.8501,
+      "macro_recall": 0.7833,
+      "macro_specificity": 0.8917,
+      "macro_f1": 0.7888,
+      "weighted_f1": 0.7888,
+      "macro_roc_auc": 0.9092,
+      "macro_pr_auc": 0.8872,
+      "cohen_kappa": 0.675,
+      "mcc": 0.7028,
+      "binary_tumor_acc": 0.9,
+      "binary_tumor_f1": 0.9286,
+      "binary_sensitivity": 0.975,
+      "binary_specificity": 0.75,
+      "binary_ppv": 0.8864,
+      "binary_npv": 0.9375,
+      "binary_fpr": 0.25,
+      "binary_fnr": 0.025,
+      "binary_roc_auc": 0.9587,
+      "binary_pr_auc": 0.9806,
+      "malignant_recall": 0.65,
+      "malignant_precision": 1.0,
+      "malignant_specificity": 1.0,
+      "malignant_roc_auc": 0.8475,
+      "malignant_pr_auc": 0.8667,
+      "malignant_missed_as_normal_count": 0,
+      "malignant_missed_as_normal_rate": 0.0,
+      "mean_latency_ms": 939.4,
+      "median_latency_ms": 953.5,
+      "per_class": {
+        "Normal": {
+          "precision": 0.9375,
+          "recall": 0.75,
+          "specificity": 0.975,
+          "npv": 0.8864,
+          "f1": 0.8333,
+          "roc_auc": 0.9587,
+          "pr_auc": 0.9219,
+          "support": 20
+        },
+        "Benign": {
+          "precision": 0.6129,
+          "recall": 0.95,
+          "specificity": 0.7,
+          "npv": 0.9655,
+          "f1": 0.7451,
+          "roc_auc": 0.9213,
+          "pr_auc": 0.8729,
+          "support": 20
+        },
+        "Malignant": {
+          "precision": 1.0,
+          "recall": 0.65,
+          "specificity": 1.0,
+          "npv": 0.8511,
+          "f1": 0.7879,
+          "roc_auc": 0.8475,
+          "pr_auc": 0.8667,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          15,
+          5,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ],
+        [
+          0,
+          7,
+          13
+        ]
+      ]
+    },
+    "effnet_v2s_focal": {
+      "accuracy": 0.7,
+      "balanced_accuracy": 0.7,
+      "macro_precision": 0.6916,
+      "macro_recall": 0.7,
+      "macro_specificity": 0.85,
+      "macro_f1": 0.6946,
+      "weighted_f1": 0.6946,
+      "macro_roc_auc": 0.8692,
+      "macro_pr_auc": 0.7731,
+      "cohen_kappa": 0.55,
+      "mcc": 0.5509,
+      "binary_tumor_acc": 0.9333,
+      "binary_tumor_f1": 0.9487,
+      "binary_sensitivity": 0.925,
+      "binary_specificity": 0.95,
+      "binary_ppv": 0.9737,
+      "binary_npv": 0.8636,
+      "binary_fpr": 0.05,
+      "binary_fnr": 0.075,
+      "binary_roc_auc": 0.9375,
+      "binary_pr_auc": 0.957,
+      "malignant_recall": 0.6,
+      "malignant_precision": 0.6,
+      "malignant_specificity": 0.8,
+      "malignant_roc_auc": 0.84,
+      "malignant_pr_auc": 0.7325,
+      "malignant_missed_as_normal_count": 1,
+      "malignant_missed_as_normal_rate": 0.05,
+      "mean_latency_ms": 511.1,
+      "median_latency_ms": 500.3,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8636,
+          "recall": 0.95,
+          "specificity": 0.925,
+          "npv": 0.9737,
+          "f1": 0.9048,
+          "roc_auc": 0.9375,
+          "pr_auc": 0.8872,
+          "support": 20
+        },
+        "Benign": {
+          "precision": 0.6111,
+          "recall": 0.55,
+          "specificity": 0.825,
+          "npv": 0.7857,
+          "f1": 0.5789,
+          "roc_auc": 0.83,
+          "pr_auc": 0.6997,
+          "support": 20
+        },
+        "Malignant": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "specificity": 0.8,
+          "npv": 0.8,
+          "f1": 0.6,
+          "roc_auc": 0.84,
+          "pr_auc": 0.7325,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          19,
+          0,
+          1
+        ],
+        [
+          2,
+          11,
+          7
+        ],
+        [
+          1,
+          7,
+          12
+        ]
+      ]
+    },
+    "effnet_v2s_metadata": {
+      "accuracy": 0.7667,
+      "balanced_accuracy": 0.7667,
+      "macro_precision": 0.762,
+      "macro_recall": 0.7667,
+      "macro_specificity": 0.8833,
+      "macro_f1": 0.763,
+      "weighted_f1": 0.763,
+      "macro_roc_auc": 0.8717,
+      "macro_pr_auc": 0.7689,
+      "cohen_kappa": 0.65,
+      "mcc": 0.6511,
+      "binary_tumor_acc": 0.9333,
+      "binary_tumor_f1": 0.9487,
+      "binary_sensitivity": 0.925,
+      "binary_specificity": 0.95,
+      "binary_ppv": 0.9737,
+      "binary_npv": 0.8636,
+      "binary_fpr": 0.05,
+      "binary_fnr": 0.075,
+      "binary_roc_auc": 0.9487,
+      "binary_pr_auc": 0.9769,
+      "malignant_recall": 0.65,
+      "malignant_precision": 0.7222,
+      "malignant_specificity": 0.875,
+      "malignant_roc_auc": 0.86,
+      "malignant_pr_auc": 0.6703,
+      "malignant_missed_as_normal_count": 1,
+      "malignant_missed_as_normal_rate": 0.05,
+      "mean_latency_ms": 509.6,
+      "median_latency_ms": 500.9,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8636,
+          "recall": 0.95,
+          "specificity": 0.925,
+          "npv": 0.9737,
+          "f1": 0.9048,
+          "roc_auc": 0.9487,
+          "pr_auc": 0.8858,
+          "support": 20
+        },
+        "Benign": {
+          "precision": 0.7,
+          "recall": 0.7,
+          "specificity": 0.85,
+          "npv": 0.85,
+          "f1": 0.7,
+          "roc_auc": 0.8063,
+          "pr_auc": 0.7506,
+          "support": 20
+        },
+        "Malignant": {
+          "precision": 0.7222,
+          "recall": 0.65,
+          "specificity": 0.875,
+          "npv": 0.8333,
+          "f1": 0.6842,
+          "roc_auc": 0.86,
+          "pr_auc": 0.6703,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          19,
+          0,
+          1
+        ],
+        [
+          2,
+          14,
+          4
+        ],
+        [
+          1,
+          6,
+          13
+        ]
+      ]
+    },
+    "unified_btxrd_consensus": {
+      "accuracy": 0.8833,
+      "balanced_accuracy": 0.8833,
+      "macro_precision": 0.8883,
+      "macro_recall": 0.8833,
+      "macro_specificity": 0.9417,
+      "macro_f1": 0.881,
+      "weighted_f1": 0.881,
+      "macro_roc_auc": 0.9517,
+      "macro_pr_auc": 0.9214,
+      "cohen_kappa": 0.825,
+      "mcc": 0.8292,
+      "binary_tumor_acc": 0.9667,
+      "binary_tumor_f1": 0.9744,
+      "binary_sensitivity": 0.95,
+      "binary_specificity": 1.0,
+      "binary_ppv": 1.0,
+      "binary_npv": 0.9091,
+      "binary_fpr": 0.0,
+      "binary_fnr": 0.05,
+      "binary_roc_auc": 0.975,
+      "binary_pr_auc": 0.9908,
+      "malignant_recall": 0.9,
+      "malignant_precision": 0.8182,
+      "malignant_specificity": 0.9,
+      "malignant_roc_auc": 0.9306,
+      "malignant_pr_auc": 0.9172,
+      "malignant_missed_as_normal_count": 1,
+      "malignant_missed_as_normal_rate": 0.05,
+      "mean_latency_ms": 1423.3,
+      "median_latency_ms": 1428.5,
+      "per_class": {
+        "Normal": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "specificity": 0.95,
+          "npv": 1.0,
+          "f1": 0.9524,
+          "roc_auc": 0.975,
+          "pr_auc": 0.9151,
+          "support": 20
+        },
+        "Benign": {
+          "precision": 0.9375,
+          "recall": 0.75,
+          "specificity": 0.975,
+          "npv": 0.8864,
+          "f1": 0.8333,
+          "roc_auc": 0.9494,
+          "pr_auc": 0.9317,
+          "support": 20
+        },
+        "Malignant": {
+          "precision": 0.8182,
+          "recall": 0.9,
+          "specificity": 0.9,
+          "npv": 0.9474,
+          "f1": 0.8571,
+          "roc_auc": 0.9306,
+          "pr_auc": 0.9172,
+          "support": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          4
+        ],
+        [
+          1,
+          1,
+          18
+        ]
+      ]
+    },
+    "effnet_b3_binary": {
+      "accuracy": 0.9,
+      "balanced_accuracy": 0.8625,
+      "f1": 0.9286,
+      "sensitivity": 0.975,
+      "specificity": 0.75,
+      "ppv": 0.8864,
+      "npv": 0.9375,
+      "fpr": 0.25,
+      "fnr": 0.025,
+      "roc_auc": 0.9587,
+      "pr_auc": 0.9806,
+      "cohen_kappa": 0.7632,
+      "mcc": 0.7729,
+      "confusion_matrix": [
+        [
+          15,
+          5
+        ],
+        [
+          1,
+          39
+        ]
+      ],
+      "agreement_rate": 0.8667,
+      "agreed_count": 52,
+      "agreed_tumor_vs_normal_acc": 0.9808,
+      "agreed_tumor_vs_normal_f1": 0.9867
+    }
+  }
+}
