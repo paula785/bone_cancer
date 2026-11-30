@@ -201,7 +201,7 @@ function renderResults(data) {
   // Result Card
   el("diagnosisEmpty").classList.add("hidden");
   el("diagnosisContent").classList.remove("hidden");
-  el("diagnosisModelTag").textContent = "BTXRD AI";
+  el("diagnosisModelTag").textContent = "paula_samy · BTXRD AI";
 
   const cIdx = data.predicted_class;
   const color = CLASS_COLORS[cIdx] || CLASS_COLORS[0];

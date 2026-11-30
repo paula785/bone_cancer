@@ -1,4 +1,4 @@
-"""Download open-source BTXRD Bone Cancer checkpoints, upstream training code, and held-out test samples."""
+"""Verify or download paula_samy trained BTXRD Bone Cancer checkpoints, training references, and held-out test samples."""
 
 from __future__ import annotations
 
@@ -8,8 +8,6 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
-
-from huggingface_hub import hf_hub_download
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODELS_DIR = BASE_DIR / "models"
@@ -24,8 +22,8 @@ REF3_DIR = REF_DIR / "model3_efficientnet_v2s_3class"
 META_DIR = REF_DIR / "btxrd_metadata"
 SAMPLES_DIR = BASE_DIR / "static" / "samples"
 
-GH_RAW_BASE = "https://raw.githubusercontent.com/psxdj6/Bone-Tumor-Classification-XAI/main"
-HF_SPACE_ID = "Sai1012/btxrd-bone-tumor"
+GH_RAW_BASE = "https://raw.githubusercontent.com/paula785/bone_cancer/main"
+GH_LFS_BASE = "https://media.githubusercontent.com/media/paula785/bone_cancer/main"
 
 
 def _download_url(url: str, dest: Path) -> None:
@@ -100,48 +98,45 @@ def read_xlsx_rows(xlsx_path: Path) -> list[dict[str, str]]:
 
 
 def download_checkpoints() -> None:
-    print("Downloading Model 1 (YOLOv8-Seg BTXRD) & Model 2 (EfficientNet-B3 Multimodal)...")
-    _download_url(f"{GH_RAW_BASE}/models/YOLOv8.pt", YOLO_DIR / "YOLOv8.pt")
-    print(f"  -> {YOLO_DIR / 'YOLOv8.pt'} ({(YOLO_DIR / 'YOLOv8.pt').stat().st_size / 1e6:.2f} MB)")
-
-    _download_url(f"{GH_RAW_BASE}/models/EfficientNet-B3.pt", EFFB3_DIR / "EfficientNet-B3.pt")
-    print(f"  -> {EFFB3_DIR / 'EfficientNet-B3.pt'} ({(EFFB3_DIR / 'EfficientNet-B3.pt').stat().st_size / 1e6:.2f} MB)")
-
-    print("Downloading Model 3 (EfficientNet-V2-S 3-Class Focal Loss & 27-Feature Metadata)...")
-    EFFV2S_DIR.mkdir(parents=True, exist_ok=True)
-    for fname in ("e2_focal_loss.pth", "e3_roi_metadata.pth", "metadata_config.json"):
-        cached = Path(hf_hub_download(repo_id=HF_SPACE_ID, repo_type="space", filename=fname))
-        shutil.copy2(cached, EFFV2S_DIR / fname)
-        print(f"  -> {EFFV2S_DIR / fname} ({(EFFV2S_DIR / fname).stat().st_size / 1e6:.2f} MB)")
+    print("Verifying paula_samy trained BTXRD checkpoints...")
+    checkpoints = [
+        (f"{GH_LFS_BASE}/models/btxrd_yolov8/YOLOv8.pt", YOLO_DIR / "YOLOv8.pt"),
+        (f"{GH_LFS_BASE}/models/btxrd_effnet_b3/EfficientNet-B3.pt", EFFB3_DIR / "EfficientNet-B3.pt"),
+        (f"{GH_LFS_BASE}/models/btxrd_effnet_v2s/e2_focal_loss.pth", EFFV2S_DIR / "e2_focal_loss.pth"),
+        (f"{GH_LFS_BASE}/models/btxrd_effnet_v2s/e3_roi_metadata.pth", EFFV2S_DIR / "e3_roi_metadata.pth"),
+        (f"{GH_RAW_BASE}/models/btxrd_effnet_v2s/metadata_config.json", EFFV2S_DIR / "metadata_config.json"),
+    ]
+    for url, dest in checkpoints:
+        if not dest.is_file():
+            _download_url(url, dest)
+        print(f"  -> {dest} ({dest.stat().st_size / 1e6:.2f} MB)")
 
 
 def download_training_references() -> None:
-    print("Downloading upstream training notebooks, code, and BTXRD metadata...")
-    files_map = {
-        # Model 1: YOLOv8-Seg
-        f"{GH_RAW_BASE}/training/Google%20Colab%20Training/YOLOv8_Training.ipynb": REF1_DIR / "YOLOv8_Training.ipynb",
-        f"{GH_RAW_BASE}/training/create_yolo_dataset.py": REF1_DIR / "create_yolo_dataset.py",
-        f"{GH_RAW_BASE}/evaluation/YOLOv8/yolo_evaluation.py": REF1_DIR / "yolo_evaluation.py",
-        f"{GH_RAW_BASE}/evaluation/YOLOv8/yolo_evaluation_results.txt": REF1_DIR / "yolo_evaluation_results.txt",
-        # Model 2: EfficientNet-B3 + Dual-Model Pipeline
-        f"{GH_RAW_BASE}/training/Google%20Colab%20Training/EfficientNetB3_Training.ipynb": REF2_DIR / "EfficientNetB3_Training.ipynb",
-        f"{GH_RAW_BASE}/dual%20model%20pipeline/logic.py": REF2_DIR / "logic.py",
-        f"{GH_RAW_BASE}/dual%20model%20pipeline/dual_model_pipeline.py": REF2_DIR / "dual_model_pipeline.py",
-        f"{GH_RAW_BASE}/evaluation/EfficientNetB3/efficientnet_evaluation.py": REF2_DIR / "efficientnet_evaluation.py",
-        f"{GH_RAW_BASE}/evaluation/EfficientNetB3/efficientnet_evaluation_results.txt": REF2_DIR / "efficientnet_evaluation_results.txt",
-        f"{GH_RAW_BASE}/evaluation/dual%20model_pipeline_results.txt": REF2_DIR / "dual_model_pipeline_results.txt",
-        # Model 3: EfficientNet-V2-S + Companion BTXRD Notebooks
-        f"https://huggingface.co/spaces/{HF_SPACE_ID}/raw/main/app.py": REF3_DIR / "app_and_architecture.py",
-        f"{GH_RAW_BASE}/training/Google%20Colab%20Training/MobileNetV3_Training.ipynb": REF3_DIR / "MobileNetV3_Training.ipynb",
-        f"{GH_RAW_BASE}/training/Google%20Colab%20Training/ConvNext_training.ipynb": REF3_DIR / "ConvNext_training.ipynb",
-        # BTXRD Metadata & Official Splits
-        f"{GH_RAW_BASE}/dataset/BTXRD/dataset.xlsx": META_DIR / "dataset.xlsx",
-        f"{GH_RAW_BASE}/evaluation/train_ids.txt": META_DIR / "train_ids.txt",
-        f"{GH_RAW_BASE}/evaluation/val_ids.txt": META_DIR / "val_ids.txt",
-        f"{GH_RAW_BASE}/evaluation/test_ids.txt": META_DIR / "test_ids.txt",
-    }
-    for url, dest in files_map.items():
-        _download_url(url, dest)
+    print("Verifying training notebooks, reference code, and BTXRD metadata...")
+    rel_paths = [
+        "training_reference/model1_yolov8_tumor_seg/YOLOv8_Training.ipynb",
+        "training_reference/model1_yolov8_tumor_seg/create_yolo_dataset.py",
+        "training_reference/model1_yolov8_tumor_seg/yolo_evaluation.py",
+        "training_reference/model1_yolov8_tumor_seg/yolo_evaluation_results.txt",
+        "training_reference/model2_efficientnet_b3_xai/EfficientNetB3_Training.ipynb",
+        "training_reference/model2_efficientnet_b3_xai/logic.py",
+        "training_reference/model2_efficientnet_b3_xai/dual_model_pipeline.py",
+        "training_reference/model2_efficientnet_b3_xai/efficientnet_evaluation.py",
+        "training_reference/model2_efficientnet_b3_xai/efficientnet_evaluation_results.txt",
+        "training_reference/model2_efficientnet_b3_xai/dual_model_pipeline_results.txt",
+        "training_reference/model3_efficientnet_v2s_3class/app_and_architecture.py",
+        "training_reference/model3_efficientnet_v2s_3class/MobileNetV3_Training.ipynb",
+        "training_reference/model3_efficientnet_v2s_3class/ConvNext_training.ipynb",
+        "training_reference/btxrd_metadata/dataset.xlsx",
+        "training_reference/btxrd_metadata/train_ids.txt",
+        "training_reference/btxrd_metadata/val_ids.txt",
+        "training_reference/btxrd_metadata/test_ids.txt",
+    ]
+    for rel in rel_paths:
+        dest = BASE_DIR / rel
+        if not dest.is_file():
+            _download_url(f"{GH_RAW_BASE}/{rel}", dest)
         print(f"  -> {dest.relative_to(BASE_DIR)}")
 
 
@@ -225,7 +220,8 @@ def download_heldout_test_samples() -> None:
     for out_name, cls_idx, cls_name, row in picked:
         img_id = row["image_id"]
         dest = SAMPLES_DIR / out_name
-        _download_url(f"{GH_RAW_BASE}/dataset/BTXRD/images/{img_id}", dest)
+        if not dest.is_file():
+            _download_url(f"{GH_RAW_BASE}/static/samples/{out_name}", dest)
         subtype = _pick_subtype(row, "No Tumor" if cls_idx == 0 else f"{cls_name} Bone Tumor")
         age_raw = row.get("age", "35")
         try:

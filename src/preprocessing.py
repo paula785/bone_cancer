@@ -126,7 +126,7 @@ def encode_effnet_v2s_metadata(
     region: str | None = None,
     view: str = "frontal",
 ) -> torch.Tensor:
-    """Encode 27D anatomical/clinical metadata vector matching Sai1012/btxrd-bone-tumor."""
+    """Encode 27D anatomical/clinical metadata vector for paula_samy trained EfficientNet-V2-S (E3)."""
     bone_key = str(bone or "").strip().lower()
     region_key = str(region or BONE_TO_REGION.get(bone_key, "")).strip().lower()
     joint_key = str(joint or BONE_TO_DEFAULT_JOINT.get(bone_key, "")).strip().lower()

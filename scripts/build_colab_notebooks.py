@@ -67,16 +67,22 @@ os.chdir(WORK_DIR)
 if USE_DRIVE:
     from google.colab import drive
     drive.mount("/content/drive")
-    REPO_DIR = Path("/content/drive/MyDrive/Bone-Tumor-Classification-XAI")
+    DATASET_DIR = Path("/content/drive/MyDrive/BTXRD")
+    SPLITS_DIR = Path("/content/drive/MyDrive/bone_cancer/training_reference/btxrd_metadata")
 else:
-    REPO_DIR = WORK_DIR / "Bone-Tumor-Classification-XAI"
+    REPO_DIR = WORK_DIR / "bone_cancer"
     if not REPO_DIR.exists():
         subprocess.check_call(
-            ["git", "clone", "--depth", "1", "https://github.com/psxdj6/Bone-Tumor-Classification-XAI.git", str(REPO_DIR)]
+            ["git", "clone", "--depth", "1", "https://github.com/paula785/bone_cancer.git", str(REPO_DIR)]
         )
+    BTXRD_DIR = WORK_DIR / "BTXRD"
+    if not BTXRD_DIR.exists():
+        subprocess.check_call(
+            ["git", "clone", "--depth", "1", "https://github.com/SHUNHANYAO/BTXRD.git", str(BTXRD_DIR)]
+        )
+    DATASET_DIR = BTXRD_DIR
+    SPLITS_DIR = REPO_DIR / "training_reference" / "btxrd_metadata"
 
-DATASET_DIR = REPO_DIR / "dataset" / "BTXRD"
-SPLITS_DIR = REPO_DIR / "evaluation"
 EXPORT_DIR = WORK_DIR / "exported_models"
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -92,6 +98,7 @@ def build_nb1_yolov8() -> dict:
 
 Train **YOLOv8s-Seg** (`YOLOv8.pt`) on Google Colab GPU to localize and segment **Benign** and **Malignant** primary bone tumors on clinical X-rays.
 
+**Trained By:** `paula_samy`
 **Dataset:** BTXRD (*Nature Scientific Data*, 2025; Yao et al., DOI `10.1038/s41597-025-04642-w`)
 **Output Weight for BoneScan PACS:** `models/btxrd_yolov8/YOLOv8.pt`"""
         ),
@@ -277,6 +284,7 @@ def build_nb2_effnet_b3() -> dict:
 
 Train **`EfficientNetB3Multimodal`** (`EfficientNet-B3.pt`) on `640×640` LAB-CLAHE letterboxed radiographs fused with a **5D clinical context MLP** (`age_z`, `gender_F`, `frontal`, `lateral`, `oblique`) to screen `Tumor` vs. `No Tumor` and generate `Grad-CAM++` heatmaps.
 
+**Trained By:** `paula_samy`
 **Output Weight for BoneScan PACS:** `models/btxrd_effnet_b3/EfficientNet-B3.pt`"""
         ),
         _code_cell(
@@ -474,6 +482,7 @@ def build_nb3_effnet_v2s_e2() -> dict:
 
 Train **`EffNetV2SFocalModel`** (`e2_focal_loss.pth`) on `384×384` lesion ROI crops from BTXRD polygon/bounding-box annotations using **3-Class Focal Loss** (`gamma=2.0`) to counter the Malignant bone cancer class imbalance (`9.5%` of cohort).
 
+**Trained By:** `paula_samy`
 **Output Weight for BoneScan PACS:** `models/btxrd_effnet_v2s/e2_focal_loss.pth`"""
         ),
         _code_cell(
@@ -657,6 +666,7 @@ def build_nb4_effnet_v2s_e3() -> dict:
 
 Train **`EffNetV2SMetadataModel`** (`e3_roi_metadata.pth` + `metadata_config.json`) fusing `384×384` lesion ROI features (`1280D`) with a **27-feature clinical & anatomical MLP** (`age_scaled`, `gender`, `center`, 9 bone flags, 6 joint flags, 3 limb/pelvis regions, 3 radiographic views).
 
+**Trained By:** `paula_samy`
 **Outputs for BoneScan PACS:**
 - `models/btxrd_effnet_v2s/e3_roi_metadata.pth`
 - `models/btxrd_effnet_v2s/metadata_config.json`"""

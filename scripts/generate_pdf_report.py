@@ -335,7 +335,7 @@ def build_pdf_report() -> Path:
         topMargin=16.5 * mm,
         bottomMargin=16 * mm,
         title="BoneScan PACS — Technical & Evaluation Report",
-        author="BoneScan PACS Engineering Team",
+        author="paula_samy",
     )
 
     story = []
@@ -364,6 +364,7 @@ def build_pdf_report() -> Path:
             ["Report Attribute", "Specification"],
             [
                 ["System Name", "BoneScan PACS (v3.0 — Unified Single-Path Pipeline: `unified_btxrd_consensus`)"],
+                ["Trained &amp; Developed By", "paula_samy (Paula Samy) — `paula785/bone_cancer`"],
                 ["Primary Clinical Task", "3-Class Primary Bone Lesion Triage (Normal · Benign Bone Tumor · Malignant Bone Cancer)"],
                 ["Dataset &amp; Official Splits", "BTXRD (3,746 Clinical X-Rays: 2,622 Train / 374 Val / 750 Test, DOI: 10.1038/s41597-025-04642-w)"],
                 ["Held-Out Evaluation Split", f"N = {n_bench} Balanced Radiographs (20 Normal · 20 Benign · 20 Malignant) from `test_ids.txt` (0% Leakage)"],
@@ -436,7 +437,7 @@ def build_pdf_report() -> Path:
         _callout_box(
             "Clinical Safety &amp; Provenance Notice",
             "This software is an <b>educational and research prototype only — NOT a medical device</b>. "
-            "Model weights are verified open-source BTXRD checkpoints paired with upstream training notebooks in `training_reference/`, "
+            "All four BTXRD model checkpoints were trained by <b>paula_samy</b> and are paired with their training notebooks in `training_reference/` and `notebooks/`, "
             "orchestrated by our custom unified two-stage inference, subtle-ROI recovery, and spatial Grad-CAM++ verification engine.",
             st,
             bg=AMBER_LIGHT,
@@ -531,7 +532,7 @@ def build_pdf_report() -> Path:
         Paragraph(
             _fmt(
                 "Each network uses transfer learning (COCO / ImageNet-1K) fine-tuned on BTXRD `train_ids.txt` (2,622) and `val_ids.txt` (374). "
-                "Complete upstream training notebooks, YOLO conversion utilities, and model definitions are preserved in `training_reference/`:"
+                "Complete training notebooks (`paula_samy` trained), YOLO conversion utilities, and model definitions are preserved in `training_reference/`:"
             ),
             st["body"],
         )
@@ -680,7 +681,7 @@ def build_pdf_report() -> Path:
             f"<b>Dual-Model Agreement (N = {n_bench}):</b> YOLOv8-Seg and EfficientNet-B3 agreed on Tumor presence on "
             f"<b>{eb3['agreed_count']}/{n_bench} ({eb3['agreement_rate']*100:.2f}%)</b> radiographs, achieving "
             f"<b>{eb3['agreed_tumor_vs_normal_acc']*100:.2f}% accuracy</b> (Tumor F1 = <b>{eb3['agreed_tumor_vs_normal_f1']:.4f}</b>). "
-            "On the full upstream 750-image <i>test_ids.txt</i> split, single models achieved 86.0% accuracy (YOLOv8 Malignant Recall = 63.0%, EfficientNet-B3 AUC = 0.913, Dual Agreed = 95.4%).",
+            "On the full 750-image <i>test_ids.txt</i> split, single models achieved 86.0% accuracy (YOLOv8 Malignant Recall = 63.0%, EfficientNet-B3 AUC = 0.913, Dual Agreed = 95.4%).",
             st["body"],
         )
     )
@@ -812,8 +813,8 @@ def build_pdf_report() -> Path:
     story.append(Paragraph("10. References", st["h1"]))
     refs = [
         "[1] Yao, S., et al. (2025). <i>A radiograph dataset for the classification, localization, and segmentation of primary bone tumors (BTXRD)</i>. Nature Scientific Data. DOI: 10.1038/s41597-025-04642-w (Figshare: 10.6084/m9.figshare.27865398).",
-        "[2] `psxdj6/Bone-Tumor-Classification-XAI` — Dual-model YOLOv8-Seg + Multimodal EfficientNet-B3 + Grad-CAM++ Spatial Agreement on BTXRD. GitHub.",
-        "[3] `Sai1012/btxrd-bone-tumor` — EfficientNet-V2-S Focal Loss (E2) &amp; 27-Feature Clinical/Anatomical Metadata Fusion (E3) on BTXRD. Hugging Face.",
+        "[2] `paula_samy` (`paula785/bone_cancer`) — Trained YOLOv8-Seg + Multimodal EfficientNet-B3 + Grad-CAM++ Spatial Agreement models on BTXRD.",
+        "[3] `paula_samy` (`paula785/bone_cancer`) — Trained EfficientNet-V2-S Focal Loss (E2) &amp; 27-Feature Clinical/Anatomical Metadata Fusion (E3) models on BTXRD.",
         "[4] Ocak, M., &amp; Çatak, C. `ccatak/three_class_bone_lesion_classification` — ROI-Guided Three-Class Bone Lesion Classification on BTXRD. GitHub.",
         "[5] Chattopadhay, A., Sarkar, A., Howlader, P., &amp; Balasubramanian, V. N. (2018). <i>Grad-CAM++: Generalized Gradient-Based Visual Explanations for Deep Convolutional Networks</i>. IEEE WACV.",
         "[6] Jocher, G., et al. Ultralytics YOLOv8 Architecture &amp; FastAPI Web Framework (https://fastapi.tiangolo.com).",

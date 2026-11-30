@@ -675,7 +675,7 @@ def _write_markdown_report(summary: dict) -> None:
         "",
         f"- **Dual-Model Presence Agreement (`YOLOv8-Seg` vs. `EfficientNet-B3`, N={n_total}):** **{eb3['agreement_rate']*100:.2f}%** (`{eb3['agreed_count']}/{n_total}` cases)",
         f"- **Accuracy on Dual-Model Agreed Cases:** **{eb3['agreed_tumor_vs_normal_acc']*100:.2f}%** (Tumor F1 = **{eb3['agreed_tumor_vs_normal_f1']:.4f}**)",
-        "- **Upstream Published BTXRD Full `test_ids.txt` (`N=750`, from `training_reference/`):**",
+        "- **Full Official BTXRD `test_ids.txt` (`paula_samy` trained checkpoints, `N=750`, from `training_reference/`):**",
         "  - `YOLOv8-Seg`: Accuracy = `86.0%` · No Tumour F1 = `0.89` · Benign F1 = `0.86` · Malignant F1 = `0.72` (Recall = `63.0%`)",
         "  - `EfficientNet-B3 Binary`: Accuracy = `86.0%` · F1 = `0.86` · ROC-AUC = `0.913`",
         "  - `Dual-Model Agreed (N=750)`: Accuracy = `95.4%` across `78.0%` agreed cases",

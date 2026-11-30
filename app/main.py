@@ -1,4 +1,4 @@
-"""FastAPI server for open-source BTXRD Bone Cancer detection, segmentation, and Grad-CAM++."""
+"""FastAPI server for BoneScan PACS — paula_samy trained BTXRD Bone Cancer detection, segmentation, and Grad-CAM++."""
 
 from __future__ import annotations
 

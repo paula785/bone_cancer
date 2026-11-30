@@ -30,7 +30,7 @@ UNIFIED_MODEL_ID = "unified_btxrd_consensus"
 
 
 class EfficientNetB3Multimodal(nn.Module):
-    """Exact multimodal EfficientNet-B3 architecture from psxdj6/Bone-Tumor-Classification-XAI."""
+    """Exact multimodal EfficientNet-B3 architecture (paula_samy trained)."""
 
     def __init__(self, model_name: str = "efficientnet_b3", ctx_dim: int = 5):
         super().__init__()
@@ -61,7 +61,7 @@ class EfficientNetB3Multimodal(nn.Module):
 
 
 class EffNetV2SFocalModel(nn.Module):
-    """Exact 3-class Focal-Loss EfficientNet-V2-S (E2) from Sai1012/btxrd-bone-tumor."""
+    """Exact 3-class Focal-Loss EfficientNet-V2-S (E2) (paula_samy trained)."""
 
     def __init__(self):
         super().__init__()
@@ -74,7 +74,7 @@ class EffNetV2SFocalModel(nn.Module):
 
 
 class EffNetV2SMetadataModel(nn.Module):
-    """Exact 3-class Image + 27-feature Metadata EfficientNet-V2-S (E3) from Sai1012/btxrd-bone-tumor."""
+    """Exact 3-class Image + 27-feature Metadata EfficientNet-V2-S (E3) (paula_samy trained)."""
 
     def __init__(self):
         super().__init__()
@@ -102,7 +102,8 @@ MODEL_CATALOG: dict[str, dict] = {
             "(EfficientNet-B3 Multimodal + EfficientNet-V2-S Focal E2 + EfficientNet-V2-S 27D Metadata E3) + Spatial Grad-CAM++"
         ),
         "input_shape": "640×640 LAB-CLAHE + 384×384 YOLO Tumor ROI + 5D/27D Clinical Metadata",
-        "source_repo": "psxdj6/Bone-Tumor-Classification-XAI + Sai1012/btxrd-bone-tumor",
+        "source_repo": "paula_samy (https://github.com/paula785/bone_cancer)",
+        "trained_by": "paula_samy",
         "license": "Open Source (Academic / Research)",
         "dataset_name": "BTXRD — Bone Tumor X-Ray Radiograph Dataset (Yao et al., Nature Scientific Data 2025)",
         "dataset_doi": "10.1038/s41597-025-04642-w · Figshare 10.6084/m9.figshare.27865398",

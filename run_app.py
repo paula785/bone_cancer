@@ -37,7 +37,7 @@ _ACTIVE_APP = None
 
 
 def ensure_models_and_samples() -> None:
-    """Download open-source BTXRD checkpoints, training references, and test X-rays if missing."""
+    """Verify or download paula_samy trained BTXRD checkpoints, training references, and test X-rays if missing."""
     missing = [p for p in REQUIRED_ASSETS if not p.is_file()]
     if not missing:
         return

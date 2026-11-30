@@ -83,7 +83,7 @@ def run_yolo_tumor_segmentation(
     img_bgr: np.ndarray,
     conf_thresh: float = 0.10,
 ) -> dict:
-    """Run YOLOv8-Seg at upstream conf=0.001, collecting primary detections and low-conf ROI candidates."""
+    """Run YOLOv8-Seg at conf=0.001, collecting primary detections and low-conf ROI candidates."""
     if img_bgr.ndim == 2:
         raw_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_GRAY2RGB)
     else:

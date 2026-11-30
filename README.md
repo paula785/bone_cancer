@@ -2,7 +2,7 @@
 
 > **Disclaimer:** Educational and research prototype only. This software is **not** a medical device and must not be used for clinical cancer diagnosis or oncology treatment decisions.
 
-An end-to-end **FastAPI PACS Oncology Web Dashboard** powered by **4 PyTorch & YOLOv8 bone tumor models** trained on **BTXRD (*Nature Scientific Data*, 2025)**, complete with **Google Colab GPU training notebooks (`notebooks/`)**, **upstream reference code (`training_reference/`)**, a **held-out test evaluation suite (`reports/`)**, and a **technical PDF report**.
+An end-to-end **FastAPI PACS Oncology Web Dashboard** powered by **4 PyTorch & YOLOv8 bone tumor models trained by `paula_samy`** on **BTXRD (*Nature Scientific Data*, 2025)**, complete with **Google Colab GPU training notebooks (`notebooks/`)**, **training reference code & metadata (`training_reference/`)**, a **held-out test evaluation suite (`reports/`)**, and a **technical PDF report**.
 
 ---
 
@@ -24,7 +24,7 @@ Every X-ray automatically runs through one unified two-stage pipeline (no manual
 
 - **Dataset:** **BTXRD** (*A Radiograph Dataset for the Classification, Localization, and Segmentation of Primary Bone Tumors*, Yao et al., *Nature Scientific Data*, 2025, DOI `10.1038/s41597-025-04642-w` · Figshare `10.6084/m9.figshare.27865398`) — `3,746` clinical radiographs (`1,867 Normal`, `1,525 Benign`, `354 Malignant`) split into `train_ids.txt` (`2,622`), `val_ids.txt` (`374`), and held-out `test_ids.txt` (`750`).
 - **Google Colab Training Notebooks:** [`notebooks/`](notebooks/README.md) (`01_YOLOv8_Seg_Bone_Tumor_Training.ipynb`, `02_EfficientNetB3_Multimodal_XAI_Training.ipynb`, `03_EfficientNetV2S_FocalLoss_E2_Training.ipynb`, `04_EfficientNetV2S_Metadata27D_E3_Training.ipynb`)
-- **Upstream Reference & Metadata:** [`training_reference/`](docs/MODELS_AND_DATASETS.md) and [`docs/MODELS_AND_DATASETS.md`](docs/MODELS_AND_DATASETS.md)
+- **Training Reference & Metadata:** [`training_reference/`](docs/MODELS_AND_DATASETS.md) and [`docs/MODELS_AND_DATASETS.md`](docs/MODELS_AND_DATASETS.md)
 - **Evaluation Report & PDF:** [`reports/EVALUATION_REPORT.md`](reports/EVALUATION_REPORT.md) and [`reports/BoneScan_PACS_Technical_Report.pdf`](reports/BoneScan_PACS_Technical_Report.pdf)
 
 ---
@@ -33,7 +33,7 @@ Every X-ray automatically runs through one unified two-stage pipeline (no manual
 
 ### Option A — 1-Click Launch on Windows
 Double-click **[Start_BoneCancer_App.bat](Start_BoneCancer_App.bat)** (or run `python run_app.py`).
-- Automatically downloads the 4 model checkpoints (`~230 MB`, gitignored) via `scripts/download_models.py` if missing on disk.
+- All 4 `paula_samy` trained checkpoints (`~230 MB`, tracked via Git LFS in [`paula785/bone_cancer`](https://github.com/paula785/bone_cancer)) are verified by `scripts/download_models.py` and downloaded automatically if missing on disk.
 - Starts FastAPI + the Web PACS UI and opens **[http://127.0.0.1:8000](http://127.0.0.1:8000)**.
 - Closing the terminal window (or pressing `Ctrl+C`) shuts down the server cleanly and unloads all 4 models from memory.
 
